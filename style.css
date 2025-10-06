@@ -1,0 +1,195 @@
+/* @import url("https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"); */
+@import url("https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap");
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  /* font-family: "Open Sans", sans-serif; */
+  font-family: "Raleway", sans-serif;
+}
+
+body {
+  height: 100vh;
+  background-color: #000;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.9)),
+    url(img/sebastian-unrau-sp-p7uuT0tw-unsplash.jpg) no-repeat center
+      center/cover;
+}
+
+li {
+  list-style: none;
+}
+
+header a {
+  text-decoration: none;
+  color: #fff;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+header a:hover {
+  color: orange;
+}
+
+/* Header */
+
+header {
+  position: relative;
+  padding: 0 2rem;
+}
+
+.navbar {
+  display: flex;
+  top: 0;
+  justify-content: space-between;
+  height: 60px;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  align-items: center;
+}
+
+.navbar .logo a {
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.navbar .links {
+  display: flex;
+  gap: 2rem;
+  font-weight: 550;
+}
+
+.navbar .links a:hover {
+}
+
+.navbar .toggle_btn {
+  /* color: rgba(166, 255, 0, 0.795); */
+  color: rgb(114, 170, 10);
+  cursor: pointer;
+  font-size: 1.7rem;
+  display: none;
+}
+
+.action_btn {
+  background-color: rgba(114, 170, 10, 0.548);
+  color: #fff;
+  padding: 0.5rem 1rem;
+  border: none;
+  outline: none;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.2s ease;
+}
+
+.action_btn:hover {
+  scale: 1.03;
+  color: #fff;
+}
+
+.action_btn:active {
+  scale: 0.97;
+  opacity: 0.9;
+}
+
+/* CENTER TEXT */
+.centertxt {
+  display: flex;
+  color: rgba(255, 255, 255, 0.514);
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: calc(100vh - 55px);
+  text-align: center;
+}
+
+.centertxt h1 {
+  /* font-size: 2.5rem; */
+  font-size: clamp(24px, 6vw, 40px);
+
+  margin-bottom: 0.5rem;
+  animation: glow 5s ease-in-out infinite alternate;
+}
+
+.centertxt p{
+  font-family:sans-serif;
+  color: rgba(114, 170, 10, 0.425);
+  font-size : clamp(14px, 3vw, 20px);
+}
+
+@keyframes glow {
+  from {
+    text-shadow: 0 0 5px rgb(114, 170, 10), 0 0 10px rgb(114, 170, 10), 0 0 15px rgb(114, 170, 10);
+  }
+  to {
+    text-shadow: 0 0 20px rgb(114, 170, 10), 0 0 30px rgb(114, 170, 10),;
+  }
+}
+
+/* DROPDOWN MENU */
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  height: 0;
+  right: 1rem;
+  box-shadow: -5px 5px 15px 0px rgba(0, 0, 0, 0.35);
+  top: 60px;
+  width: 300px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(6px);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.dropdown-menu.active {
+  height: 225px;
+}
+
+.dropdown-menu li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.7rem;
+}
+
+.dropdown-menu .action_btn {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+/* RESPONSIVITY */
+@media screen and (max-width: 992px) {
+  .navbar .links,
+  .navbar .action_btn {
+    display: none;
+  }
+
+  .toggle_btn,
+  .logo {
+    padding-top: 20px;
+  }
+
+  .navbar .toggle_btn {
+    display: block;
+  }
+
+  .dropdown-menu {
+    display: block;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .dropdown-menu {
+    left: 2rem;
+    width: unset;
+  }
+
+  .centertxt h1 {
+  white-space: nowrap;
+  }
+}
